@@ -166,6 +166,30 @@
         font-size: 9px;
         letter-spacing: 0.08em;
       }
+      #metricas .glass-card > .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #metricas .glass-card > .grid > div {
+        min-width: 0;
+        padding: 0.75rem;
+        gap: 0.5rem;
+      }
+      #metricas .glass-card > .grid > div > div:first-child {
+        margin-bottom: 0.5rem;
+        gap: 0.35rem;
+      }
+      #metricas .glass-card > .grid > div .font-display.text-2xl,
+      #metricas .glass-card > .grid > div .font-display.text-2xl.sm\\:text-3xl {
+        font-size: 1.15rem;
+        line-height: 1.2;
+      }
+      #metricas .glass-card > .grid > div p.text-xs {
+        font-size: 0.65rem;
+        line-height: 1.3;
+      }
+      #metricas .glass-card > .grid > div a {
+        font-size: 9px;
+      }
     }
 
     :root {
