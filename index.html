@@ -86,8 +86,11 @@
   </script>
 
   <style>
+    /* Mantém os títulos das seções abaixo do cabeçalho fixo ao navegar pelos links */
+    section[id]:not(#inicio) { scroll-margin-top: 112px; }
+
     @media (max-width: 767px) {
-      section[id] { scroll-margin-top: 56px; }
+      section[id]:not(#inicio) { scroll-margin-top: 96px; }
     }
 
     :root {
