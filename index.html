@@ -173,13 +173,31 @@
       #metricas {
         transform: translateY(30px);
       }
+      #metricas .glass-card {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        overflow: visible;
+      }
       #metricas .glass-card > .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
       }
       #metricas .glass-card > .grid > div {
         min-width: 0;
-        padding: 0.75rem;
+        min-height: 8.5rem;
+        padding: 0.85rem;
         gap: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 0.9rem;
+        background: rgba(18, 19, 24, 0.88);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      }
+      #metricas .glass-card > .grid > div + div {
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        border-left: 1px solid rgba(255, 255, 255, 0.13);
       }
       #metricas .glass-card > .grid > div > div:first-child {
         margin-bottom: 0.5rem;
