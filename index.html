@@ -119,6 +119,14 @@
         line-height: 1.5;
         margin-bottom: 0.75rem;
       }
+      /* Mesma distribuição mobile do Body Action */
+      #inicio > .relative.z-10.max-w-7xl {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: 0.5rem;
+        padding-bottom: 1.25rem;
+        gap: 2rem;
+      }
       #inicio .hero-mobile-booking-cta {
         position: relative;
         top: 48px;
@@ -130,11 +138,8 @@
         width: 1.5rem;
         height: 1.5rem;
       }
-      #inicio > .relative.z-10.max-w-7xl {
-        margin-top: 0;
-        margin-bottom: 0;
-        padding-top: 0.5rem;
-        padding-bottom: 1.25rem;
+      #inicio .hero-cta-secondary {
+        display: none !important;
       }
     }
 
@@ -232,18 +237,6 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #FACC15;
-    }
-
-    /* Ajuste do carrossel do topo no mobile */
-    @media (max-width: 767px) {
-      #inicio #hero-bg {
-        height: min(42vh, 330px);
-        bottom: auto;
-      }
-      #inicio #hero-slide-img {
-        object-position: center 25% !important;
-        opacity: 0.75 !important;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -360,7 +353,7 @@
       <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-energy/8 rounded-full blur-[130px] pointer-events-none z-0"></div>
 
       <!-- Grid Principal do Hero -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full pt-4 pb-6 lg:pt-8 lg:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center my-auto">
+      <div class="relative z-10 max-w-7xl mx-auto w-full pt-2 pb-5 lg:pt-8 lg:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
         <!-- COLUNA ESQUERDA: Copy Principal -->
         <div class="lg:col-span-7 flex flex-col items-start text-left">
@@ -376,8 +369,9 @@
             <span class="block text-energy mt-1">VIVA A ENERGIA.</span>
           </h1>
 
-          <p class="hero-description max-w-xl text-sm sm:text-lg text-ash leading-relaxed mb-6 reveal delay-200">
-            Musculação, Cardio, Dança, Treinamento Multifuncional e Arena Black com acompanhamento próximo. Nunca treinou? <strong class="text-white font-semibold">Sua primeira aula é por nossa conta.</strong>
+          <p class="hero-description max-w-xl text-sm sm:text-lg text-ash leading-relaxed mb-3 md:mb-5 reveal delay-200">
+            <span class="md:hidden">Musculação e aulas coletivas com acompanhamento próximo.</span>
+            <span class="hidden md:inline">Musculação, Cardio, Dança, Treinamento Multifuncional e Arena Black com acompanhamento próximo. Nunca treinou? <strong class="text-white font-semibold">Sua primeira aula é por nossa conta.</strong></span>
           </p>
 
           <!-- CTAs Estilo Pill (Disposição alinhada à foto alvo) -->
@@ -389,7 +383,7 @@
               </span>
             </button>
 
-            <a href="#horarios" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-carbon/85 hover:bg-steel border border-white/15 hover:border-energy/50 text-white font-display font-bold text-xs sm:text-sm backdrop-blur-md transition-all">
+            <a href="#planos" class="hero-cta-secondary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-carbon/85 hover:bg-steel border border-white/15 hover:border-energy/50 text-white font-display font-bold text-xs sm:text-sm backdrop-blur-md transition-all">
               <span>Ver planos</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4 text-energy"></i>
             </a>
