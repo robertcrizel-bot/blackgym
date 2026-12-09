@@ -1888,14 +1888,19 @@
     });
   </script>
   <script>
-    // Carrega e toca cada vídeo só quando aparece na tela (economiza dados no celular)
+    // Videos: a pagina abre rapido e, logo depois, todos os videos carregam em segundo plano.
+    // Cada video so toca quando esta visivel na tela.
     (function () {
-      const vids = document.querySelectorAll('video[data-src]');
-      const start = v => { if (!v.src) { v.src = v.dataset.src; } v.play().catch(() => {}); };
-      if (!('IntersectionObserver' in window)) { vids.forEach(start); return; }
+      const vids = [...document.querySelectorAll('video[data-src]')];
+      const load = v => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } };
+      const play = v => { load(v); v.play().catch(() => {}); };
+      // Carrega em segundo plano assim que a pagina terminar de abrir
+      const preloadAll = () => vids.forEach((v, i) => setTimeout(() => load(v), i * 300));
+      if (document.readyState === 'complete') preloadAll(); else window.addEventListener('load', preloadAll);
+      if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
       const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) start(e.target); else if (e.target.src) e.target.pause(); });
-      }, { rootMargin: '200px 0px' });
+        entries.forEach(e => { if (e.isIntersecting) play(e.target); else if (e.target.src) e.target.pause(); });
+      }, { rootMargin: '600px 0px' });
       vids.forEach(v => io.observe(v));
     })();
   </script>
